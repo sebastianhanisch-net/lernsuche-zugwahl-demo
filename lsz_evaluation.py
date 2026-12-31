@@ -62,12 +62,12 @@ def verdict_gesamt(satz: str, art: str, verfahren: str):
     m, lo, hi = verhaeltnis(satz, art, verfahren, hand)
     g, h = kennzahl(satz, art, verfahren), kennzahl(satz, None, hand)
     text = (f"Über die {D.SAETZE[satz][3]} Prüflager untersucht die Suche ({D.GELERNT[verfahren]}) **{zahl(m)}-mal** so viele Stellungen "
-            f"wie mit der Handschätzung ({D.HAND[hand]}; 95 %: {zahl(lo)} bis {zahl(hi)}), bei Weg/kürzester {zahl(g.weg)} gegen "
+            f"wie die Handsuche ({D.HAND[hand]}; 95 %:{zahl(lo)} bis {zahl(hi)}), bei Weg/kürzester {zahl(g.weg)} gegen "
             f"{zahl(h.weg)}.")
     if hi < 1:
         return "success", text
     if lo > 1:
-        return "warning", text + " Hier ist die Handschätzung die bessere Wahl."
+        return "warning", text + " Hier ist die Handsuche die bessere Wahl."
     return "info", text + " Ein Unterschied ist so nicht gesichert."
 
 

@@ -72,8 +72,8 @@ with st.expander("So funktioniert die gelernte Zugwahl", expanded=True):
 2. Die Suche **PHS\\*** bevorzugt Stellungen, die über wahrscheinliche Züge erreicht wurden, und gewichtet das mit den geschätzten
    Restschritten. Die Schätzung darin ist hier die **von Hand** (Schubwege zu den Stellplätzen plus Weg bis neben die nächste Palette).
 3. Mit dem Schalter **„Nur die Zugwahl“** fällt auch die Schätzung weg (Verfahren **LevinTS**).
-4. Verglichen wird mit der **gierigen Suche von Hand**: immer die Stellung mit der kleinsten Handschätzung. Alle Verfahren verwerfen dieselben
-   offensichtlichen **Sackgassen**.
+4. Beim einzelnen Lager wird mit der **gierigen Suche von Hand** verglichen: immer die Stellung mit der kleinsten Handschätzung (weiter unten
+   mit dem Handverfahren ähnlicher Weglänge). Alle Verfahren verwerfen dieselben offensichtlichen **Sackgassen**.
         """
     )
 
@@ -125,7 +125,7 @@ st.markdown("---")
 
 # --- Kernfrage -----------------------------------------------------------------------------------------------------------------------------
 
-st.markdown("## ❓ Findet die Suche mit gelernter Zugwahl schneller eine Lösung?")
+st.markdown("## ❓ Braucht die Suche mit gelernter Zugwahl weniger Stellungen?")
 kind, text = verdict_gesamt(HAUPTSATZ, "suche", verfahren)
 getattr(st, kind)(text)
 if naechste_hand(HAUPTSATZ, "suche", verfahren) != "gierig":
@@ -163,7 +163,8 @@ for satz in D.SAETZE:
 st.markdown("\n".join(zeilen))
 
 st.subheader("🔬 Experiment: Woher die Zugwahl gelernt ist")
-st.caption("Dasselbe Netz, anders gelernt: aus Stichproben der vollständigen Zustandstabellen der Übungslager statt aus den Wegen der eigenen Suche.")
+st.caption("Dieselbe Netzarchitektur, anders gelernt: aus Stichproben der vollständigen Zustandstabellen der Übungslager statt aus den Wegen der "
+           "eigenen Suche, mit 4 000 statt 18 000 Lernschritten.")
 zeilen = ["| Lager | gelernt aus | Expansionen (Median) | gelöst | Weg / kürzester |", "|---|---|---|---|---|"]
 for satz in D.SAETZE:
     for art, titel in (("suche", "Wegen der eigenen Suche"), ("tabelle", "Zustandstabellen")):
@@ -185,7 +186,7 @@ st.markdown(
 | **Die Suche soll kurze Wege finden** | PHS\\* und LevinTS sind darauf nicht ausgelegt. Es gibt keine Zusage zur Weglänge. |
 | **Besuchte Stellungen werden verworfen** | So ist hier gemessen. Die veröffentlichte Schranke gilt für die Baumsuche und für ein Verwerfen unter Zusatzbedingungen; hier wird sie nicht zugesagt. |
 | **Lager wie beim Training** | Gemessen sind 6×6 und 7×7 mit 3 Paletten und 6×6 mit 4 Paletten. Über größere Lager sagt die Demo nichts. |
-| **Rechenzeit spielt keine Rolle** | Sie spielt eine: Die Netzsuche ist in Sekunden langsamer, weil jede neue Stellung durch das Netz muss. |
+| **Rechenzeit spielt keine Rolle** | Sie spielt eine: Die Netzsuche ist in Sekunden langsamer, weil jede untersuchte Stellung durch das Netz muss (mit gelernter Schätzung auch jede neue) und das viel teurer ist als die Handregel. |
 """
 )
 

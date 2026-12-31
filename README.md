@@ -13,8 +13,8 @@ Schritt kostet 1.
 **Kurz gesagt:** Mit gelernter Zugwahl und der Schätzung von Hand untersucht PHS* in den gemessenen Lagern im geometrischen Mittel 0,54- bis
 0,60-mal so viele Stellungen wie die gierige Handsuche, bei etwa gleich langen oder kürzeren Wegen. Kommt die gelernte Schätzung dazu, sind
 es 0,42- bis 0,44-mal. Die Zugwahl allein (LevinTS) zeigt gegenüber der gierigen Handsuche keine Ersparnis (1,01- bis 1,21-mal so viele,
-nicht gesichert), findet aber kürzere Wege. Mit PHS* und Handschätzung untersucht ein Netz, das aus Stichproben vollständiger
-Zustandstabellen gelernt hat, mehr Stellungen als das aus eigenen Wegen, findet aber kürzere Wege.
+nicht gesichert), findet aber kürzere Wege. Mit PHS* und Handschätzung untersucht ein Netz, das mit weniger Lernschritten aus Stichproben
+vollständiger Zustandstabellen gelernt hat, mehr Stellungen als das aus eigenen Wegen, findet aber kürzere Wege.
 <!-- KURZ:ENDE -->
 
 ## Warum dieses Problem
