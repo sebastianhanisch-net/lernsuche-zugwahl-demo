@@ -66,3 +66,12 @@ def test_die_ausgesuchten_presets_zeigen_was_ihre_namen_sagen():
     assert hand.geloest and not gelernt.geloest
     hand, gelernt = lauf("Nur die Zugwahl")
     assert gelernt.geloest and gelernt.expansionen < hand.expansionen and gelernt.laenge < hand.laenge
+
+
+def test_netzgroesse_der_readme():
+    """8 Schichten, 32 Kanäle, 51 461 Gewichte: an allen sechs ausgelieferten Netzen abgelesen."""
+    for art in ("suche", "tabelle"):
+        for seed in D.SEEDS:
+            netz = D.netz(art, seed)
+            assert (netz.L, netz.C) == (8, 32)
+            assert sum(v.size for k, v in netz.p.items() if k != "meta") == 51461

@@ -34,8 +34,11 @@ Raster mit Regalen, k Paletten, k Stellplätze; Zustand: Roboterfeld und Palette
   Zugwahl. Besuchte Stellungen werden verworfen, die Zugwahl wird zu 1 % mit der Gleichverteilung gemischt.
 * **Von Hand:** gierige Suche, gewichtetes A* (w = 1, 3, 5) und PHS* ohne Vorliebe, alle mit derselben Schätzung. Alle Verfahren verwerfen
   dieselben offensichtlichen Sackgassen.
-* **Netz:** 51 461 Gewichte, Auswertung in NumPy. Aus den Wegen der eigenen Suche gelernt (30 Runden), zum Vergleich aus vollständigen
+* **Netz:** 8 Schichten über jedes Feld und seine vier Nachbarn mit 32 Kanälen, 51 461 Gewichte, Auswertung in NumPy. Trainiert nur auf 6×6 mit 2 und 3 Paletten. Aus den Wegen der eigenen Suche gelernt (30 Runden), zum Vergleich aus vollständigen
   Zustandstabellen (aus Stichproben, mit 4 000 statt 18 000 Lernschritten). Je drei Netze mit verschiedenem Zufalls-Seed. Kein Prüflager kam im Training vor, auch nicht gespiegelt oder gedreht.
+* **Abweichung von Orseau und Lelis beim Lernen:** Die Arbeit gewichtet den Lernschritt der Zugwahl (für LevinTS und PHS) mit der Zahl der Expansionen, die die Suche für das jeweilige Lager
+  gebraucht hat, und lernt die Restschritte mit dem mittleren quadratischen Fehler. Beim Lernen aus den eigenen Wegen gibt es hier diese Gewichtung nicht (Kreuzentropie, jede Stellung der
+  Lösungswege zählt gleich), und die Restschritte werden mit dem Huber-Verlust gelernt. Wie sich das auf die Ergebnisse auswirkt, ist nicht gemessen.
 * **Vergleich:** je Lager Expansionen und Weglänge; Verhältnisse als geometrisches Mittel mit 95-%-Bereich. Budget höchstens 5 000.
 
 ## Befunde (gemessen, keine Behauptungen)

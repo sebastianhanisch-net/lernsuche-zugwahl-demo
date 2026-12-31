@@ -212,7 +212,8 @@ $$\varphi(n) = \frac{g(n) + h(n)}{\pi(n)^{\,1 + h(n)/g(n)}}.$$
 Die Zielprüfung geschieht beim Entnehmen; bei Gleichstand kommt der tiefere Knoten zuerst. Die Wahrscheinlichkeiten des Netzes werden zu
 1 % mit der Gleichverteilung gemischt, damit kein Zug ganz ausfällt.
 
-**Training.** Das Netz lernt aus jedem gefundenen Lösungsweg den gegangenen Zug (Kreuzentropie) und die Restschritte (Huber-Verlust).
+**Training.** Das Netz lernt aus jedem gefundenen Lösungsweg den gegangenen Zug (Kreuzentropie) und die Restschritte (Huber-Verlust). Anders als bei
+Orseau und Lelis (AAAI 2021) wird der Lernschritt der Zugwahl dabei nicht mit der Zahl der Expansionen gewichtet.
 
 **Literatur.** Orseau, Lelis: Policy-guided heuristic search with guarantees, AAAI 2021 (PHS, PHS\*). Orseau, Lelis, Lattimore, Weber:
 Single-agent policy tree search with guarantees, NeurIPS 2018 (LevinTS).
